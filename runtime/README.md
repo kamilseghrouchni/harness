@@ -1,25 +1,29 @@
 # runtime
 
-The orchestrator. `runner.py` is the entry point; it reads `.harness/config.json` in a project, drives the planner → contract → generator ↔ evaluator loop, and writes all state to disk.
+Utility scripts the `run-harness` skill calls via Bash, plus an optional headless Python orchestrator for non-interactive use.
 
-## Role invocation
+## Two ways to run the harness
 
-`runner.py` does not embed a Claude API client. It calls a pluggable adapter — a function that takes `(role, prompt_path, context)` and returns a JSON-shaped payload. Set `HARNESS_ROLE_ADAPTER=module.path:func_name` in the environment to wire your adapter.
+**Primary path — inside Claude Code.** The `run-harness` skill is the orchestrator. It dispatches each role (planner, generator, evaluator) as a fresh subagent via the Task tool and calls the scripts under `cli/` to validate JSON, append to `progress.jsonl`, decide pivots, and archive stuck attempts. Each subagent gets its own context window — that's where the adversarial pressure (principle P2) comes from.
 
-Default adapter is a stub that returns a "please wire me" payload — useful for `--dry` validation but does nothing on a real run.
+**Headless path — `runner.py`.** A standalone Python orchestrator for automation (cron, CI, scheduled runs). It does not embed a Claude API client; it calls a pluggable adapter — a function that takes `(role, prompt_path, context)` and returns a JSON-shaped payload. Set `HARNESS_ROLE_ADAPTER=module.path:func_name` in the environment to wire your adapter.
 
-Example adapter signatures live in `examples/`.
+Default adapter is a stub useful for `--dry` validation only. The headless path is v0.2+ — the primary path is Claude Code.
 
 ## Layout
 
 | File | Purpose |
 |---|---|
-| `runner.py` | Main control flow — planner, contract negotiation, iteration loop, pivot, budget |
-| `handoff.py` | Schema-validated read/write for plan, contract, handoff, verdict |
-| `log.py` | Append-only JSONL writer for `state/progress.jsonl` |
-| `pivot.py` | Failure-count tracking, plateau detection, attempt archiving |
-| `hooks/` | SDK hooks subscribers can register against |
-| `schemas/` | JSON Schemas for every typed artifact |
+| `cli/validate.py` | Validate a JSON file against config / plan / contract / verdict / handoff / rubric schemas |
+| `cli/log_event.py` | Append a structured event line to `.harness/state/progress.jsonl` |
+| `cli/check_pivot.py` | Read recent verdicts and emit PASS / ITERATE / PIVOT / PLATEAU / BUDGET |
+| `cli/archive.py` | Move a stuck iteration's state into `.harness/state/archive/iter-NNN/` |
+| `runner.py` | Optional headless orchestrator (subprocess role invocations via adapter) |
+| `handoff.py` | Library used by `runner.py` for schema-validated I/O |
+| `log.py` | Library used by `runner.py` for JSONL writes |
+| `pivot.py` | Library used by `runner.py` for pivot / plateau logic |
+| `hooks/` | SDK-style hooks subscribers can register against (used by `runner.py`) |
+| `schemas/` | JSON Schemas for every typed artifact (shared by both paths) |
 
 ## Dependencies
 
@@ -31,6 +35,16 @@ pip install jsonschema
 
 ## Invocation
 
+**Inside Claude Code (primary):**
+
+```text
+/run-harness
+```
+
+The skill at `skills/run-harness/SKILL.md` is the orchestrator. It calls the `cli/` scripts.
+
+**Headless (automation):**
+
 ```bash
 python runner.py --project /path/to/project [--resume] [--iteration N] [--dry]
 ```
@@ -39,3 +53,12 @@ python runner.py --project /path/to/project [--resume] [--iteration N] [--dry]
 - `--resume`: picks up after the last `iteration_start` event in `progress.jsonl`.
 - `--iteration N`: re-runs a specific iteration only.
 - `--dry`: validates config and rubric without invoking any role.
+
+**CLI utilities (called from the Claude Code skill):**
+
+```bash
+python cli/validate.py rubric .harness/rubric.json
+python cli/log_event.py --project . --event verdict --field iter=3 --field pass=false
+python cli/check_pivot.py --project . --iteration 3
+python cli/archive.py --project . --iteration 3
+```

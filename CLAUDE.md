@@ -10,6 +10,10 @@ Invoke the `instantiate-harness` skill. It walks the AskUserQuestion wizard.
 
 Read `.harness/config.json` first. Treat it as ground truth for which role runs when, which model, and which budget.
 
+## When the user asks to run the harness
+
+Invoke the `run-harness` skill. You are the orchestrator — each role is a fresh subagent via the Task tool, never role-played inline. State is the file system; logs append to `.harness/state/progress.jsonl`. Pivot decisions come from `runtime/cli/check_pivot.py`, not vibes.
+
 ## Hard rules
 
 1. **Never let a single agent both produce and grade.** Self-evaluation is the default failure mode.

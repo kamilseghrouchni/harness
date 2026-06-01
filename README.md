@@ -42,6 +42,12 @@ Writes `.harness/config.json` and four prompt files. Drop 3–5 calibration exam
 /run-harness
 ```
 
+## How it runs
+
+**Claude Code is the orchestrator.** When you type `/run-harness`, the skill dispatches each role (planner, generator, evaluator) as a fresh subagent via the Task tool — each gets its own context window. State lives on disk under `.harness/state/`. The Python under `runtime/cli/` is utility-only (validate JSON, append to JSONL, decide pivots, archive stuck attempts) — called from the skill via Bash, not the other way around.
+
+A headless `runtime/runner.py` exists for automation (cron, CI), but the primary path is Claude Code.
+
 ## What's in this repo
 
 | Path | Purpose |
@@ -51,7 +57,9 @@ Writes `.harness/config.json` and four prompt files. Drop 3–5 calibration exam
 | `docs/principles.html` | Full architecture spec — the source of truth |
 | `skills/` | Eight skills (instantiate · run · 4× prompt-writers · tune · re-assess) |
 | `templates/` | Files copied into `.harness/` on instantiation |
-| `runtime/` | Orchestrator (runner, log, handoff, pivot) + JSON schemas + SDK hooks |
+| `runtime/cli/` | Bash-callable utilities the `run-harness` skill invokes |
+| `runtime/schemas/` | JSON Schemas for plan, contract, verdict, handoff, progress |
+| `runtime/runner.py` | Optional headless orchestrator (non-interactive use) |
 | `examples/outreach-batch/` | Worked instantiation |
 
 ## Principles in one paragraph
