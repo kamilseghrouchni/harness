@@ -1,0 +1,27 @@
+{
+  "name": "harness",
+  "owner": {
+    "name": "Kamil Seghrouchni"
+  },
+  "metadata": {
+    "version": "0.2.0",
+    "description": "Domain-agnostic planner / generator / evaluator harness for long-running complex tasks. Scaffolds a .harness/ folder per project with typed JSON handoffs, calibrated evaluators, pivot-on-stuck, and continuous JSONL logging."
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./",
+      "description": "Three-role harness — planner sets outer lines, generator builds, evaluator operates the artifact and grades against a weighted rubric. Each role runs as a fresh subagent with its own context window.",
+      "category": "development",
+      "tags": [
+        "agent",
+        "long-running",
+        "planner",
+        "evaluator",
+        "subagent",
+        "orchestration"
+      ],
+      "homepage": "https://github.com/kamilseghrouchni/harness"
+    }
+  ]
+}
