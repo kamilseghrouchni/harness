@@ -1,0 +1,38 @@
+{
+  "rubric_version": "0.1.0",
+  "domain": "{{DOMAIN}}",
+  "criteria": [
+    {
+      "id": "c1",
+      "title": "{{CRITERION_1_TITLE}}",
+      "definition": "{{CRITERION_1_DEFINITION}}",
+      "weight": 0.30,
+      "verification_action": "{{CRITERION_1_VERIFICATION}}",
+      "hard_threshold": true
+    },
+    {
+      "id": "c2",
+      "title": "{{CRITERION_2_TITLE}}",
+      "definition": "{{CRITERION_2_DEFINITION}}",
+      "weight": 0.25,
+      "verification_action": "{{CRITERION_2_VERIFICATION}}",
+      "hard_threshold": false
+    },
+    {
+      "id": "c3",
+      "title": "{{CRITERION_3_TITLE}}",
+      "definition": "{{CRITERION_3_DEFINITION}}",
+      "weight": 0.25,
+      "verification_action": "{{CRITERION_3_VERIFICATION}}",
+      "hard_threshold": false
+    },
+    {
+      "id": "c4",
+      "title": "{{CRITERION_4_TITLE}}",
+      "definition": "{{CRITERION_4_DEFINITION}}",
+      "weight": 0.20,
+      "verification_action": "{{CRITERION_4_VERIFICATION}}",
+      "hard_threshold": false
+    }
+  ]
+}

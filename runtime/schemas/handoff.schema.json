@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Handoff",
+  "type": "object",
+  "required": ["from", "to", "iteration", "timestamp", "kind", "payload"],
+  "properties": {
+    "from": {"enum": ["planner", "generator", "evaluator", "runtime"]},
+    "to": {"enum": ["planner", "generator", "evaluator", "runtime"]},
+    "iteration": {"type": "integer", "minimum": 0},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "kind": {
+      "enum": [
+        "contract_proposal",
+        "contract_critique",
+        "contract_agreed",
+        "artifact_ready",
+        "verdict",
+        "pivot_request",
+        "halt"
+      ]
+    },
+    "payload": {"type": "object"},
+    "refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

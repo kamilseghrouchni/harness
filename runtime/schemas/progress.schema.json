@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProgressEvent",
+  "description": "One line of state/progress.jsonl. The file is JSONL — each line independently validates against this schema.",
+  "type": "object",
+  "required": ["t", "event"],
+  "properties": {
+    "t": {"type": "string", "format": "date-time"},
+    "event": {
+      "enum": [
+        "plan_written",
+        "iteration_start",
+        "contract_proposed",
+        "contract_critique",
+        "contract_agreed",
+        "artifact_ready",
+        "verdict",
+        "pivot",
+        "prompt_edit",
+        "halt_success",
+        "halt_fail",
+        "halt_budget",
+        "halt_pivot_loop"
+      ]
+    },
+    "iter": {"type": "integer"},
+    "reason": {"type": "string"},
+    "fails": {"type": "array", "items": {"type": "string"}},
+    "pass": {"type": "boolean"},
+    "cost_usd": {"type": "number"},
+    "file": {"type": "string"}
+  },
+  "additionalProperties": true
+}

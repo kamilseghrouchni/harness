@@ -1,0 +1,9 @@
+{
+  "from": "{{FROM_ROLE}}",
+  "to": "{{TO_ROLE}}",
+  "iteration": 0,
+  "timestamp": "{{ISO_TIMESTAMP}}",
+  "kind": "{{HANDOFF_KIND}}",
+  "payload": {},
+  "refs": []
+}

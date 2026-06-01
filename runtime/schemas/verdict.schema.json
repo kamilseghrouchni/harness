@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Verdict",
+  "type": "object",
+  "required": ["iteration", "iteration_pass", "criteria_verdicts", "calibration_anchor"],
+  "properties": {
+    "iteration": {"type": "integer", "minimum": 0},
+    "iteration_pass": {"type": "boolean"},
+    "weighted_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "criteria_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion_id", "pass", "evidence"],
+        "properties": {
+          "criterion_id": {"type": "string"},
+          "pass": {"type": "boolean"},
+          "evidence": {"type": "string"},
+          "severity": {"enum": ["hard", "soft"]}
+        }
+      }
+    },
+    "calibration_anchor": {
+      "type": "object",
+      "required": ["example_id", "rationale"],
+      "properties": {
+        "example_id": {"type": "string"},
+        "rationale": {"type": "string"}
+      }
+    },
+    "next_action": {"enum": ["iterate", "pivot", "halt_pass", "halt_fail"]},
+    "next_action_reason": {"type": "string"}
+  }
+}

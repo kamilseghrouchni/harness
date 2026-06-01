@@ -1,0 +1,38 @@
+{
+  "rubric_version": "0.1.0",
+  "domain": "outreach",
+  "criteria": [
+    {
+      "id": "c1",
+      "title": "claim integrity",
+      "definition": "Every URL, DOI, NCT id, program name, or affiliation cited in any email resolves to a real, current source.",
+      "weight": 0.30,
+      "verification_action": "Run hook-validator on every cited link and identifier.",
+      "hard_threshold": true
+    },
+    {
+      "id": "c2",
+      "title": "voice consistency",
+      "definition": "Each email reads in the sender's voice as captured in calibration/excellent-01 — founder-direct, observational, not journalist-analytical.",
+      "weight": 0.25,
+      "verification_action": "Per-email tone comparison against calibration/excellent-01 and calibration/slop-02.",
+      "hard_threshold": false
+    },
+    {
+      "id": "c3",
+      "title": "cross-message originality",
+      "definition": "No two emails share more than 40% paragraph-level similarity. The personalisation is real, not slotted.",
+      "weight": 0.25,
+      "verification_action": "Pairwise cosine similarity; flag pairs > 0.40.",
+      "hard_threshold": true
+    },
+    {
+      "id": "c4",
+      "title": "binary call-to-action",
+      "definition": "Every email ends with a single concrete ask the recipient can answer yes/no, with a specific time anchor when relevant. No 'happy to chat' openers, no 'would love to connect'.",
+      "weight": 0.20,
+      "verification_action": "Grep for forbidden hedges; manual scan of CTA paragraphs against calibration.",
+      "hard_threshold": false
+    }
+  ]
+}

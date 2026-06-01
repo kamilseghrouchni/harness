@@ -1,0 +1,28 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "Domain-agnostic planner / generator / evaluator harness for long-running complex tasks. Scaffolds a .harness/ folder per project with typed JSON handoffs, file-system state, calibrated evaluators, pivot-on-stuck, and continuous JSONL logging.",
+  "author": {
+    "name": "Kamil Seghrouchni"
+  },
+  "homepage": "https://github.com/kamilseghrouchni/harness",
+  "license": "MIT",
+  "keywords": [
+    "harness",
+    "agent",
+    "planner",
+    "evaluator",
+    "long-running",
+    "claude-code"
+  ],
+  "skills": [
+    "skills/instantiate-harness",
+    "skills/run-harness",
+    "skills/write-planner-prompt",
+    "skills/write-generator-prompt",
+    "skills/write-evaluator-prompt",
+    "skills/write-rubric",
+    "skills/tune-harness",
+    "skills/re-assess-harness"
+  ]
+}

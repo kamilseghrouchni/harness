@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Plan",
+  "type": "object",
+  "required": ["project_name", "deliverables", "success_shape"],
+  "properties": {
+    "project_name": {"type": "string"},
+    "deliverables": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "shape": {"type": "string"},
+          "out_of_scope": {"type": "string"}
+        }
+      }
+    },
+    "success_shape": {"type": "string"},
+    "criteria_alignment": {"type": "object"},
+    "ai_feature_opportunities": {"type": "array", "items": {"type": "string"}},
+    "explicit_scope_out": {"type": "array", "items": {"type": "string"}}
+  }
+}
